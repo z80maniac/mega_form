@@ -264,6 +264,7 @@ class MegaFormFieldNum<T extends num> extends MegaFormField {
         enabled: isEnabled,
         initialValue: initialValue.toString(),
         valueTransformer: (s) => num.tryParse(s?.trim() ?? '') ?? initialValue,
+        keyboardType: TextInputType.number,
         validator: FormBuilderValidators.compose([
           if(isRequired)
             MegaForm.required(),
